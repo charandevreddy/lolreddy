@@ -33,3 +33,4 @@ use the editor.
 - The site is dark-only: `dark` class is fixed on <html> in __root.tsx; the whole portfolio is one page (src/routes/index.tsx) with section ids that the side nav tracks.
 - Portfolio content (timeline, certifications, socials) lives in src/components/portfolio/data.ts; edit text there, not in the page.
 - /home and /aboutme redirect to / (and /#about) so old links keep working.
+- Use the shared Display firstLine slot for major heading splits; timeline markers respond to hover, focus, and button selection without moving text.

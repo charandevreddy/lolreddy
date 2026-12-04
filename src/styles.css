@@ -34,6 +34,7 @@
   --font-sans: "DM Sans", system-ui, sans-serif;
   --font-mono: "Space Mono", ui-monospace, monospace;
   --color-ember: var(--ember);
+  --color-heading: var(--heading);
   --color-hairline: var(--hairline);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -80,6 +81,7 @@
 :root {
   --radius: 1.25rem;
   --background: oklch(0 0 0);
+  --heading: oklch(1 0 0);
   --foreground: oklch(0.95 0.01 80);
   --card: oklch(0.12 0 0 / 70%);
   --card-foreground: oklch(0.95 0.01 80);
@@ -181,9 +183,35 @@
 
 :root { --chrome-fill: oklch(0.07 0 0); }
 
+.heading-solid {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-style: normal;
+  color: var(--heading);
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.portrait-fade {
+  mask-image: linear-gradient(to right, transparent, var(--heading) 10%, var(--heading) 90%, transparent), linear-gradient(to bottom, transparent, var(--heading) 8%, var(--heading) 85%, transparent);
+  mask-composite: intersect;
+}
+
+.timeline-marker {
+  transition: width 250ms ease, background-color 250ms ease;
+}
+
+.timeline-item:hover .timeline-marker,
+.timeline-item:focus-within .timeline-marker,
+.timeline-item[data-active="true"] .timeline-marker {
+  width: 2.5rem;
+  background-color: var(--ember);
+}
+
 @keyframes chrome-sweep { 0% { background-position: 150% 0; } 60%, 100% { background-position: -100% 0; } }
 @keyframes text-shine { 0% { background-position: 100% 0; } 55%, 100% { background-position: 0% 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   .chrome::after, .shine-text { animation: none; }
+  .timeline-marker { transition: none; }
 }

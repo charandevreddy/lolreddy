@@ -1,0 +1,3 @@
+- [x] Replace the main portrait and soften rectangular edges.
+- [x] Give major headings a bold white first line and chrome continuation.
+- [x] Animate timeline markers on hover, focus, and tap; verify desktop and phone.

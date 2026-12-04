@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import heroPhoto from "@/assets/charan_portrait.jpeg.asset.json";
+import heroPhoto from "@/assets/charan_smiling_portrait.jpeg.asset.json";
+import { Button } from "@/components/ui/button";
 import aboutPhoto from "@/assets/charan_beach.jpeg.asset.json";
 import resume from "@/assets/charan_dev_resume.pdf.asset.json";
 import { SideNav, BottomNav, ScrollProgress, useActiveSection } from "@/components/portfolio/SideNav";
@@ -75,11 +77,14 @@ function Hero() {
               src={heroPhoto.url}
               alt="Charan Dev Reddy"
               fetchPriority="high"
-              className="h-full w-full object-cover grayscale contrast-110 [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_75%)]"
+              className="portrait-fade h-full w-full object-cover grayscale"
             />
             <p className="font-mono-label absolute inset-x-0 bottom-6 text-foreground/80">Firewalls by day · CTFs by night</p>
           </div>
-          <h1 className="font-display glow-text shine-text -mt-4 text-6xl italic leading-none sm:text-8xl lg:text-9xl">Charan Dev Reddy</h1>
+          <h1 className="relative -mt-4 leading-none">
+            <span className="heading-solid block text-4xl sm:text-6xl lg:text-7xl">Charan Dev</span>
+            <span className="font-display glow-text shine-text block text-6xl italic sm:text-8xl lg:text-9xl">Reddy</span>
+          </h1>
           <p className="mt-6 max-w-md text-base leading-relaxed text-foreground/90 sm:text-lg">
             Cybersecurity engineer guarding networks at Cognizant, one firewall rule at a time. FC Barcelona fan, CTF addict,
             and RHCSA &amp; PCNSA certified. Playing a CTF in Hyderabad? Count me in.
@@ -120,9 +125,7 @@ function About() {
             </figcaption>
           </figure>
           <div>
-            <Display className="text-6xl sm:text-7xl">
-              Graduated.
-              <br />
+            <Display firstLine="Graduated." className="text-4xl sm:text-5xl">
               Now guarding
               <br />
               networks.
@@ -167,13 +170,12 @@ function About() {
 }
 
 function Timeline() {
+  const [activeTitle, setActiveTitle] = useState<string | null>(null);
   return (
     <section className="pt-32">
       <div className={shell}>
         <SectionHeader index="02" label="Timeline" right="A journey in motion" />
-        <Display className="mt-16 text-6xl sm:text-7xl">
-          Started with code.
-          <br />
+        <Display firstLine="Started with code." className="mt-16 text-4xl sm:text-5xl">
           Kept asking why.
         </Display>
         <div className="mt-16">
@@ -182,10 +184,14 @@ function Timeline() {
               <p className="font-display text-7xl shine-text">{y.year}</p>
               <ul className="space-y-8">
                 {y.items.map((it) => (
-                  <li key={it.title} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-4">
-                    <span className={`mt-4 h-px w-6 ${"highlight" in it ? "bg-ember" : "bg-foreground"}`} aria-hidden />
+                  <li key={it.title} className="timeline-item grid grid-cols-[3rem_minmax(0,1fr)] gap-4" data-active={activeTitle === it.title}>
+                    <span className="timeline-marker mt-4 h-px w-6 bg-foreground" aria-hidden />
                     <div>
-                      <h3 className="font-display text-3xl italic shine-text">{it.title}</h3>
+                      <h3>
+                        <Button variant="ghost" aria-pressed={activeTitle === it.title} onClick={() => setActiveTitle(activeTitle === it.title ? null : it.title)} className="font-display shine-text h-auto w-full justify-start rounded-none p-0 text-left text-3xl font-normal whitespace-normal italic hover:bg-transparent hover:text-transparent">
+                          {it.title}
+                        </Button>
+                      </h3>
                       <p className="mt-2 leading-relaxed text-foreground/90">{it.body}</p>
                     </div>
                   </li>
@@ -220,9 +226,7 @@ function Work() {
         <div className="mt-32">
           <SectionHeader index="03" label="Credentials" right="Verified & on record" />
           <div className="mt-16 grid gap-10 md:grid-cols-[minmax(0,4fr)_minmax(0,5fr)]">
-            <Display className="text-6xl md:sticky md:top-28 md:self-start sm:text-7xl">
-              Certified.
-              <br />
+            <Display firstLine="Certified." className="text-4xl md:sticky md:top-28 md:self-start sm:text-5xl">
               Three times over.
             </Display>
             <div className="space-y-6">
@@ -263,13 +267,13 @@ function Blogs() {
         <div className="mt-16 grid gap-6 md:grid-cols-2">
           <article className="chrome rounded-3xl p-8">
             <p className="font-mono-label font-bold text-foreground/80">Medium / Blogs</p>
-            <h3 className="font-display glow-text shine-text mt-5 text-4xl italic">Thoughts, written down.</h3>
+            <h3 className="mt-5 text-3xl"><span className="heading-solid block">Thoughts,</span><span className="font-display glow-text shine-text block text-4xl italic">written down.</span></h3>
             <p className="mt-4 text-foreground/90">Notes on security, life and everything in between, in long form.</p>
             <div className="mt-10"><PillLink href={blogUrl}>Read the blog <ArrowUpRight className="h-4 w-4" aria-hidden /></PillLink></div>
           </article>
           <article className="chrome rounded-3xl p-8">
             <p className="font-mono-label font-bold text-foreground/80">Resume / PDF</p>
-            <h3 className="font-display glow-text shine-text mt-5 text-4xl italic">The whole story, on one page.</h3>
+            <h3 className="mt-5 text-3xl"><span className="heading-solid block">The whole story,</span><span className="font-display glow-text shine-text block text-4xl italic">on one page.</span></h3>
             <p className="mt-4 text-foreground/90">Experience, skills and certifications in one place.</p>
             <div className="mt-10"><PillLink href={resume.url} solid>Open resume <ArrowUpRight className="h-4 w-4" aria-hidden /></PillLink></div>
           </article>
@@ -288,13 +292,11 @@ function Connect() {
       />
       <div className={`${shell} relative`}>
         <p className="font-mono-label text-foreground/80">Open to meaningful conversations</p>
-        <h2 className="font-display glow-text shine-text mt-8 text-6xl italic leading-[0.95] sm:text-8xl">
-          Something great
-          <br />
+        <Display firstLine="Something great" className="mt-8 text-4xl sm:text-5xl">
           starts with a hello.
-        </h2>
+        </Display>
         <div className="mt-12">
-          <PillLink href={socials[0]!.href} solid>Let's connect <ArrowUpRight className="h-4 w-4" aria-hidden /></PillLink>
+          {socials[0] && <PillLink href={socials[0].href} solid>Let's connect <ArrowUpRight className="h-4 w-4" aria-hidden /></PillLink>}
         </div>
       </div>
       <footer className={`${shell} relative mt-24 pb-10`}>

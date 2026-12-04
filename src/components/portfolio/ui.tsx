@@ -13,8 +13,13 @@ export function SectionHeader({ index, label, right }: { index: string; label: s
   );
 }
 
-export function Display({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <h2 className={`font-display glow-text shine-text italic leading-[0.95] ${className}`}>{children}</h2>;
+export function Display({ firstLine, children, className = "" }: { firstLine: string; children: ReactNode; className?: string }) {
+  return (
+    <h2 className={`leading-[1.05] ${className}`}>
+      <span className="heading-solid block">{firstLine}</span>
+      <span className="font-display glow-text shine-text block italic">{children}</span>
+    </h2>
+  );
 }
 
 export function UnderlineLink({ href, children }: { href: string; children: ReactNode }) {
