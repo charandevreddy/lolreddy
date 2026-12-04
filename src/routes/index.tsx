@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import heroPhoto from "@/assets/charan_smiling_portrait.jpeg.asset.json";
 import { Button } from "@/components/ui/button";
 import aboutPhoto from "@/assets/charan_beach.jpeg.asset.json";
-import resume from "@/assets/charan_dev_resume.pdf.asset.json";
+import resume from "@/assets/charan_dev_resume_2026.pdf.asset.json";
 import { SideNav, BottomNav, ScrollProgress, useActiveSection } from "@/components/portfolio/SideNav";
 import { SectionHeader, Display, UnderlineLink, PillLink } from "@/components/portfolio/ui";
 import { socials, timeline, certifications, blogUrl } from "@/components/portfolio/data";
