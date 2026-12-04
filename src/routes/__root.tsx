@@ -8,9 +8,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
-import { Navbar, type Theme } from "../components/Navbar";
-import { Footer } from "../components/Socials";
+import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -84,10 +82,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Charan Dev Reddy" },
-      { name: "description", content: "Portfolio of Charan Dev Reddy — frontend developer and cybersecurity enthusiast." },
+      { name: "description", content: "Charan Dev Reddy — cybersecurity engineer at Cognizant, CTF player and RHCSA & PCNSA certified." },
       { name: "author", content: "Charan Dev Reddy" },
       { property: "og:title", content: "Charan Dev Reddy" },
-      { property: "og:description", content: "Portfolio of Charan Dev Reddy — frontend developer and cybersecurity enthusiast." },
+      { property: "og:description", content: "Charan Dev Reddy — cybersecurity engineer at Cognizant, CTF player and RHCSA & PCNSA certified." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -95,6 +93,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "stylesheet",
         href: appCss,
+      },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap",
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
@@ -107,7 +111,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <head>
         <HeadContent />
       </head>
@@ -121,16 +125,11 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const [theme, setTheme] = useState<Theme>("dark");
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <div className={`Container ${theme}`}>
-        <Navbar theme={theme} setTheme={setTheme} />
-        <Outlet />
-        <Footer />
-      </div>
+      <Outlet />
     </QueryClientProvider>
   );
 }

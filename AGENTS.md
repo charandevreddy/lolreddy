@@ -30,6 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Portfolio (migrated from Vite archive)
-- Light/dark theme state lives in __root.tsx and is applied as a `.dark` class on the wrapper; the Tailwind dark variant matches that class, so keep both together.
-- Ported legacy styles sit unlayered at the end of src/styles.css; never add unlayered element resets there, they override Tailwind utilities.
-- /home redirects to / to keep the old /Home links working.
+- The site is dark-only: `dark` class is fixed on <html> in __root.tsx; the whole portfolio is one page (src/routes/index.tsx) with section ids that the side nav tracks.
+- Portfolio content (timeline, certifications, projects, socials) lives in src/components/portfolio/data.ts; edit text there, not in the page.
+- /home and /aboutme redirect to / (and /#about) so old links keep working.
