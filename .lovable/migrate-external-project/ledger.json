@@ -1,0 +1,7 @@
+[
+{"capability":"code","source":"Vite React portfolio (react-router)","outcome":"migrate","status":"done","next_action":"none"},
+{"capability":"routes","source":"/, /Home, /Aboutme","outcome":"migrate","status":"done","next_action":"none"},
+{"capability":"assets","source":"images, resume PDF","outcome":"migrate","status":"done","next_action":"none"},
+{"capability":"database/records/auth/storage/schedules/webhooks/payments/secrets","source":"none detected","outcome":"not applicable","status":"verified","next_action":"none"},
+{"capability":"hosting cutover","source":"vercel.json SPA rewrite","outcome":"replaced by Lovable hosting","status":"pending","next_action":"publish"}
+]

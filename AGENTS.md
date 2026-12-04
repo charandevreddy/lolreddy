@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio (migrated from Vite archive)
+- Light/dark theme state lives in __root.tsx and is applied as a `.dark` class on the wrapper; the Tailwind dark variant matches that class, so keep both together.
+- Ported legacy styles sit unlayered at the end of src/styles.css; never add unlayered element resets there, they override Tailwind utilities.
+- /home redirects to / to keep the old /Home links working.
