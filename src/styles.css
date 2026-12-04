@@ -184,9 +184,9 @@
 :root { --chrome-fill: oklch(0.07 0 0); }
 
 .heading-solid {
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-style: normal;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: italic;
   color: var(--heading);
   letter-spacing: 0;
   overflow-wrap: anywhere;
