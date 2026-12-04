@@ -14,7 +14,7 @@ export function SectionHeader({ index, label, right }: { index: string; label: s
 }
 
 export function Display({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <h2 className={`font-display glow-text italic leading-[0.95] ${className}`}>{children}</h2>;
+  return <h2 className={`font-display glow-text shine-text italic leading-[0.95] ${className}`}>{children}</h2>;
 }
 
 export function UnderlineLink({ href, children }: { href: string; children: ReactNode }) {

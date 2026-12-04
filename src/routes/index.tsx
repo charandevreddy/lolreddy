@@ -3,9 +3,9 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import heroPhoto from "@/assets/charan_portrait.jpeg.asset.json";
 import aboutPhoto from "@/assets/charan_beach.jpeg.asset.json";
 import resume from "@/assets/charan_dev_resume.pdf.asset.json";
-import { SideNav, MobileNav, ScrollProgress, useActiveSection } from "@/components/portfolio/SideNav";
+import { SideNav, BottomNav, ScrollProgress, useActiveSection } from "@/components/portfolio/SideNav";
 import { SectionHeader, Display, UnderlineLink, PillLink } from "@/components/portfolio/ui";
-import { socials, timeline, certifications, projects, blogUrl } from "@/components/portfolio/data";
+import { socials, timeline, certifications, blogUrl } from "@/components/portfolio/data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,13 +26,13 @@ const shell = "mx-auto w-full max-w-5xl px-6 lg:pr-72 lg:pl-16 xl:max-w-7xl";
 function Home() {
   const active = useActiveSection();
   return (
-    <div className="grain relative min-h-screen overflow-x-hidden">
+    <div className="relative min-h-screen overflow-x-hidden pb-24 lg:pb-0">
       <ScrollProgress />
-      <header className="fixed left-0 top-0 z-30 w-full bg-background/40 px-6 py-5 backdrop-blur-sm lg:bg-transparent lg:px-10 lg:backdrop-blur-none">
+      <header className="fixed left-0 top-0 z-30 w-full bg-background/60 px-6 py-5 backdrop-blur-sm lg:bg-transparent lg:px-10 lg:backdrop-blur-none">
         <a href="#home" className="font-display text-2xl tracking-tight">Charan Dev Reddy</a>
-        <div className="mt-2"><MobileNav /></div>
       </header>
       <SideNav active={active} />
+      <BottomNav active={active} />
 
       <main>
         <Hero />
@@ -79,7 +79,7 @@ function Hero() {
             />
             <p className="font-mono-label absolute inset-x-0 bottom-6 text-foreground/80">Firewalls by day · CTFs by night</p>
           </div>
-          <h1 className="font-display glow-text -mt-4 text-6xl italic leading-none sm:text-8xl lg:text-9xl">Charan Dev Reddy</h1>
+          <h1 className="font-display glow-text shine-text -mt-4 text-6xl italic leading-none sm:text-8xl lg:text-9xl">Charan Dev Reddy</h1>
           <p className="mt-6 max-w-md text-base leading-relaxed text-foreground/90 sm:text-lg">
             Cybersecurity engineer guarding networks at Cognizant, one firewall rule at a time. FC Barcelona fan, CTF addict,
             and RHCSA &amp; PCNSA certified. Playing a CTF in Hyderabad? Count me in.
@@ -148,7 +148,7 @@ function About() {
           ))}
         </div>
 
-        <div className="glass mt-16 grid overflow-hidden rounded-3xl md:grid-cols-3">
+        <div className="chrome mt-16 grid rounded-3xl md:grid-cols-3">
           {[
             ["Defend", "Firewalls and proxy services at Cognizant. Keeping networks tight and traffic honest."],
             ["Break", "CTFs, Linux and network security. Finding the gaps before someone else does."],
@@ -156,7 +156,7 @@ function About() {
           ].map(([t, d], i) => (
             <div key={t} className="border-border p-8 not-last:border-b md:not-last:border-r md:not-last:border-b-0">
               <p className="font-mono text-xs text-foreground/80">0{i + 1} / 03</p>
-              <h3 className="font-display mt-6 text-4xl italic">{t}</h3>
+              <h3 className="font-display mt-6 text-4xl italic shine-text">{t}</h3>
               <p className="mt-4 leading-relaxed text-foreground/90">{d}</p>
             </div>
           ))}
@@ -179,13 +179,13 @@ function Timeline() {
         <div className="mt-16">
           {timeline.map((y) => (
             <div key={y.year} className="grid gap-6 border-t border-hairline py-12 md:grid-cols-[14rem_minmax(0,1fr)]">
-              <p className="font-display text-7xl">{y.year}</p>
+              <p className="font-display text-7xl shine-text">{y.year}</p>
               <ul className="space-y-8">
                 {y.items.map((it) => (
                   <li key={it.title} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-4">
                     <span className={`mt-4 h-px w-6 ${"highlight" in it ? "bg-ember" : "bg-foreground"}`} aria-hidden />
                     <div>
-                      <h3 className="font-display text-3xl italic">{it.title}</h3>
+                      <h3 className="font-display text-3xl italic shine-text">{it.title}</h3>
                       <p className="mt-2 leading-relaxed text-foreground/90">{it.body}</p>
                     </div>
                   </li>
@@ -203,35 +203,15 @@ function Work() {
   return (
     <section id="work" className="pt-24">
       <div className={shell}>
-        <SectionHeader index="03" label="Work" right="Things I've built" />
-        <Display className="mt-16 text-6xl sm:text-7xl">
-          Built for fun.
-          <br />
-          Shipped anyway.
-        </Display>
-        <ul className="mt-12">
-          {projects.map((p) => (
-            <li key={p.title} className="grid gap-4 border-t border-hairline py-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
-              <div>
-                <h3 className="font-display text-3xl italic">{p.title}</h3>
-                <p className="mt-2 max-w-xl text-foreground/90">{p.desc}</p>
-              </div>
-              <div className="flex gap-6">
-                <UnderlineLink href={p.url}>Live</UnderlineLink>
-                <UnderlineLink href={p.github}>Code</UnderlineLink>
-              </div>
-            </li>
-          ))}
-        </ul>
-
-        <div className="glass mt-24 grid overflow-hidden rounded-3xl md:grid-cols-2">
+        <SectionHeader index="03" label="The work" right="Numbers & proof" />
+        <div className="chrome mt-16 grid overflow-hidden rounded-3xl md:grid-cols-2">
           <div className="border-b border-border p-8 md:border-r md:border-b-0">
-            <p className="font-display text-7xl">03</p>
+            <p className="font-display text-7xl shine-text">03</p>
             <p className="font-mono-label mt-4 font-bold text-ember">Certifications</p>
             <p className="mt-3">RHCSA · Palo Alto PCNSA · Zscaler EDU-200</p>
           </div>
           <div className="p-8">
-            <p className="font-display text-7xl">02</p>
+            <p className="font-display text-7xl shine-text">02</p>
             <p className="font-mono-label mt-4 font-bold text-ember">CTF podiums</p>
             <p className="mt-3">2nd at UBERTech CTF · 3rd at SIST CTF, and counting</p>
           </div>
@@ -247,9 +227,9 @@ function Work() {
             </Display>
             <div className="space-y-6">
               {certifications.map((c) => (
-                <article key={c.title} className="glass relative rounded-3xl p-8">
+                <article key={c.title} className="chrome rounded-3xl p-8">
                   <p className="font-mono-label text-foreground/80">{c.tag}</p>
-                  <h3 className="font-display mt-4 pr-12 text-3xl italic leading-tight">{c.title}</h3>
+                  <h3 className="font-display mt-4 pr-12 text-3xl italic leading-tight shine-text">{c.title}</h3>
                   <p className="mt-5 leading-relaxed text-foreground/90">{c.body}</p>
                   {c.url && (
                     <>
@@ -281,15 +261,15 @@ function Blogs() {
       <div className={shell}>
         <SectionHeader index="04" label="Blogs & resume" right="Words & paper" />
         <div className="mt-16 grid gap-6 md:grid-cols-2">
-          <article className="glass rounded-3xl p-8">
+          <article className="chrome rounded-3xl p-8">
             <p className="font-mono-label font-bold text-foreground/80">Medium / Blogs</p>
-            <h3 className="font-display glow-text mt-5 text-4xl italic">Thoughts, written down.</h3>
+            <h3 className="font-display glow-text shine-text mt-5 text-4xl italic">Thoughts, written down.</h3>
             <p className="mt-4 text-foreground/90">Notes on security, life and everything in between, in long form.</p>
             <div className="mt-10"><PillLink href={blogUrl}>Read the blog <ArrowUpRight className="h-4 w-4" aria-hidden /></PillLink></div>
           </article>
-          <article className="glass rounded-3xl p-8">
+          <article className="chrome rounded-3xl p-8">
             <p className="font-mono-label font-bold text-foreground/80">Resume / PDF</p>
-            <h3 className="font-display glow-text mt-5 text-4xl italic">The whole story, on one page.</h3>
+            <h3 className="font-display glow-text shine-text mt-5 text-4xl italic">The whole story, on one page.</h3>
             <p className="mt-4 text-foreground/90">Experience, skills and certifications in one place.</p>
             <div className="mt-10"><PillLink href={resume.url} solid>Open resume <ArrowUpRight className="h-4 w-4" aria-hidden /></PillLink></div>
           </article>
@@ -308,7 +288,7 @@ function Connect() {
       />
       <div className={`${shell} relative`}>
         <p className="font-mono-label text-foreground/80">Open to meaningful conversations</p>
-        <h2 className="font-display glow-text mt-8 text-6xl italic leading-[0.95] sm:text-8xl">
+        <h2 className="font-display glow-text shine-text mt-8 text-6xl italic leading-[0.95] sm:text-8xl">
           Something great
           <br />
           starts with a hello.

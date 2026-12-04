@@ -73,11 +73,4 @@ export const certifications = [
   },
 ];
 
-export const projects = [
-  { title: "Personal Portfolio", desc: "This site. A home for my work, certifications and writing, rebuilt with a dark, editorial look.", url: "https://charandev.vercel.app/", github: "https://github.com/charandevreddy/charandev" },
-  { title: "GPAcalcy", desc: "Calculate your semester GPA on a 10-point scale when your college doesn't give you one.", url: "https://gpacalcy.vercel.app/", github: "https://github.com/charandevreddy/GPAcalcy" },
-  { title: "CookGenie", desc: "Instant recipes from the ingredients and conditions you give it. Built with React, Tailwind and APIs.", url: "https://cookgenie.vercel.app/", github: "https://github.com/charandevreddy/Cookgenie" },
-  { title: "Socially-Card", desc: "A simple static card with my basic details and social links, all in one place.", url: "https://charandevreddy.github.io/portfolio/", github: "https://github.com/charandevreddy/portfolio" },
-];
-
 export const blogUrl = "https://medium.com/@charandevreddy";

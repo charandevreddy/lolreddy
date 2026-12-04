@@ -56,14 +56,26 @@ export function SideNav({ active }: { active: string }) {
   );
 }
 
-export function MobileNav() {
+const short: Record<string, string> = { home: "Home", about: "About", work: "Work", blogs: "Blogs", connect: "Connect" };
+
+export function BottomNav({ active }: { active: string }) {
   return (
-    <nav aria-label="Sections" className="flex gap-4 overflow-x-auto text-sm lg:hidden">
-      {sections.map((s) => (
-        <a key={s.id} href={`#${s.id}`} className="font-display shrink-0 text-lg text-foreground/80">
-          {s.label}
-        </a>
-      ))}
+    <nav aria-label="Sections" className="glass fixed inset-x-3 bottom-4 z-40 mx-auto flex max-w-md items-center justify-between rounded-full p-1.5 lg:hidden">
+      {sections.map((s) => {
+        const on = s.id === active;
+        return (
+          <a
+            key={s.id}
+            href={`#${s.id}`}
+            aria-current={on ? "true" : undefined}
+            className={`rounded-full px-3 py-2 text-sm font-medium transition-colors ${
+              on ? "bg-primary text-primary-foreground" : "text-foreground/85 hover:text-foreground"
+            }`}
+          >
+            {short[s.id]}
+          </a>
+        );
+      })}
     </nav>
   );
 }
