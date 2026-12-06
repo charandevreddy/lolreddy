@@ -81,9 +81,9 @@ function Hero() {
             />
             <p className="font-mono-label absolute inset-x-0 bottom-6 text-foreground/80">Firewalls by day · CTFs by night</p>
           </div>
-          <h1 className="relative -mt-4 leading-none">
-            <span className="heading-solid block text-4xl sm:text-6xl lg:text-7xl">Charan Dev</span>
-            <span className="font-display glow-text shine-text block text-6xl italic sm:text-8xl lg:text-9xl">Reddy</span>
+          <h1 className="relative -mt-4 whitespace-nowrap leading-none">
+            <span className="heading-solid inline text-3xl sm:text-5xl lg:text-6xl xl:text-7xl">Charan Dev</span>{" "}
+            <span className="font-display glow-text shine-text inline text-4xl italic sm:text-6xl lg:text-7xl xl:text-8xl">Reddy</span>
           </h1>
           <p className="mt-6 max-w-md text-base leading-relaxed text-foreground/90 sm:text-lg">
             Cybersecurity engineer guarding networks at Cognizant, one firewall rule at a time. FC Barcelona fan, CTF addict,
