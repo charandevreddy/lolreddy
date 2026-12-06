@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import heroPhoto from "@/assets/charan_smiling_portrait.jpeg.asset.json";
+const heroPhoto = { url: "/images/charan_smiling_portrait.jpeg" };
 import { Button } from "@/components/ui/button";
-import aboutPhoto from "@/assets/charan_beach.jpeg.asset.json";
-import resume from "@/assets/charan_dev_resume_2026.pdf.asset.json";
+const aboutPhoto = { url: "/images/charan_beach.jpeg" };
+const resume = { url: "/images/charan_dev_resume_2026.pdf" };
 import { SideNav, BottomNav, ScrollProgress, useActiveSection } from "@/components/portfolio/SideNav";
 import { SectionHeader, Display, UnderlineLink, PillLink } from "@/components/portfolio/ui";
 import { socials, timeline, certifications, blogUrl } from "@/components/portfolio/data";
